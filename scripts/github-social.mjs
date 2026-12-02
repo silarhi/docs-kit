@@ -76,6 +76,26 @@ const repositories = [
         install: 'composer require \\\n  silarhi/voter-bundle',
     },
     {
+        repo: 'cerfahub-php',
+        name: 'CerfaHub PHP SDK',
+        lead: 'Fill the official French CERFA forms in PDF from JSON, with the CerfaHub API.',
+        site: 'https://cerfahub.fr/api',
+        kind: 'PHP library',
+        install: 'composer require \\\n  silarhi/cerfahub-php',
+        stats: [
+            ['PHP', '8.2+'],
+            ['HTTP', 'PSR-18', true],
+            ['License', 'MIT'],
+        ],
+    },
+    {
+        repo: 'cerfahub-js',
+        name: 'CerfaHub JS SDK',
+        lead: 'Fill the official French CERFA forms in PDF from JSON, with the CerfaHub API.',
+        site: 'https://cerfahub.fr/api',
+        install: 'pnpm add @silarhi/cerfahub',
+    },
+    {
         repo: 'docker-php',
         name: 'PHP Docker Images',
         lead: 'Apache, FrankenPHP and CI/Alpine images for PHP apps, with Symfony variants. On Docker Hub and GHCR.',
