@@ -6,10 +6,11 @@ name: 'Documentation Site'
 #
 #     on:
 #         pull_request:
-#             paths: ['docs/**', '.github/workflows/docs.yml']
+#             paths: ['docs/**', 'CHANGELOG.md', '.github/workflows/docs.yml']
 #         push:
 #             branches: ['main'] # the default branch, e.g. '6.x' for a branch-per-major repository
-#             paths: ['docs/**', '.github/workflows/docs.yml']
+#             # CHANGELOG.md: the version next to the site title comes from it, and a release commit only touches it
+#             paths: ['docs/**', 'CHANGELOG.md', '.github/workflows/docs.yml']
 #         workflow_dispatch:
 #
 #     jobs:

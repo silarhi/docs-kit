@@ -21,6 +21,11 @@ export default defineSilarhiDocs({
 })
 ```
 
+The latest release shows next to the site title, linked to its GitHub release: the newest dated section of the
+repository's `CHANGELOG.md` ([Keep a Changelog](https://keepachangelog.com): `## [1.2.0] - 2026-12-02`; an
+`[1.3.0] - Unreleased` section is skipped). `version: '1.2.0'` sets it, `version: false` hides it. Add `CHANGELOG.md`
+to the `paths` filter of the docs workflow, or a release commit does not redeploy the site.
+
 Or the Starlight plugin alone: `plugins: [silarhiTheme({ repo: 'silarhi/my-package' })]`.
 
 Full guide: https://docs.silarhi.dev/theme/getting-started/

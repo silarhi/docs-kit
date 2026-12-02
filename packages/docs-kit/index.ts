@@ -1,7 +1,9 @@
 // Shipped as TypeScript on purpose: Vite never externalizes a .ts entry, so it bundles this preset and its
 // TypeScript-only dependencies (starlight-llms-txt) when loading astro.config.mjs, instead of handing them to Node
+import { execFile } from 'node:child_process'
 import { access, copyFile, readFile, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
+import { promisify } from 'node:util'
 import starlight from '@astrojs/starlight'
 import type { StarlightPlugin, StarlightUserConfig } from '@astrojs/starlight/types'
 import type { AstroIntegration, AstroUserConfig } from 'astro'
@@ -23,6 +25,55 @@ const OG_MODULE = 'virtual:silarhi-docs-kit/og'
 const ogDependencies: Record<string, string> = Object.fromEntries(
     ['satori', '@resvg/resvg-js'].map((name) => [name, fileURLToPath(import.meta.resolve(name))])
 )
+
+// The newest released section of a Keep a Changelog file (`## [1.2.0] - 2026-12-02`): an `[1.3.0] - Unreleased`
+// section stays out of it until its release
+const CHANGELOG_RELEASE = /^## \[(\d+\.\d+\.\d+)\] - \d{4}-\d{2}-\d{2}[ \t\r]*$/m
+
+/**
+ * The latest release of the package: the newest dated section of the CHANGELOG.md of the repository, the folder above
+ * the documentation site. Undefined without a CHANGELOG or a dated section.
+ */
+async function latestRelease(repository: URL): Promise<string | undefined> {
+    try {
+        return (await readFile(new URL('CHANGELOG.md', repository), 'utf8')).match(CHANGELOG_RELEASE)?.[1]
+    } catch {
+        return undefined
+    }
+}
+
+/**
+ * Prefix of the release tags of the repository: `v` (`v1.2.0`) unless its tags are bare versions (`1.2.0`).
+ * Read from the tags already there, since a release commit is built before its own tag is pushed.
+ */
+async function tagPrefix(repository: URL): Promise<string> {
+    try {
+        const { stdout } = await promisify(execFile)('git', ['tag', '--list'], { cwd: fileURLToPath(repository) })
+        const tags = stdout.split('\n')
+        return tags.some((tag) => /^v\d/.test(tag)) || !tags.some((tag) => /^\d/.test(tag)) ? 'v' : ''
+    } catch {
+        return 'v'
+    }
+}
+
+/**
+ * Hands the version shown next to the site title and its GitHub release to `components/SiteTitle.astro`.
+ */
+const release = (version: string, url: string): AstroIntegration => ({
+    name: '@silarhi/docs-kit/release',
+    hooks: {
+        'astro:config:setup': ({ updateConfig }) => {
+            updateConfig({
+                vite: {
+                    define: {
+                        'import.meta.env.SILARHI_DOCS_VERSION': JSON.stringify(version),
+                        'import.meta.env.SILARHI_DOCS_RELEASE_URL': JSON.stringify(url),
+                    },
+                },
+            })
+        },
+    },
+})
 
 /**
  * Serves the SILARHI favicon at a public path: Starlight's `favicon` option only accepts files of `public/`,
@@ -108,14 +159,19 @@ export interface SilarhiThemeOptions {
     branch?: string
     /** ID of the site's own website on https://analytics.silarhi.fr: no tracking without it. */
     umami?: string
+    /**
+     * Version shown next to the site title, linked to its GitHub release: the newest dated section of the
+     * repository's CHANGELOG.md by default (`## [1.2.0] - 2026-12-02`), a string to set it, `false` to hide it.
+     */
+    version?: string | false
 }
 
 /**
- * Starlight plugin applying the SILARHI branding: logo, favicon, colors and footer.
+ * Starlight plugin applying the SILARHI branding: logo, favicon, colors, footer and the version next to the title.
  *
  * Every option set by the site wins over the preset.
  */
-export function silarhiTheme({ repo, branch = 'main', umami }: SilarhiThemeOptions = {}): StarlightPlugin {
+export function silarhiTheme({ repo, branch = 'main', umami, version }: SilarhiThemeOptions = {}): StarlightPlugin {
     return {
         name: '@silarhi/docs-kit',
         hooks: {
@@ -123,6 +179,19 @@ export function silarhiTheme({ repo, branch = 'main', umami }: SilarhiThemeOptio
                 addIntegration(favicon())
                 addIntegration(seo(typeof config.title === 'string' ? config.title : Object.values(config.title)[0]))
                 addRouteMiddleware({ entrypoint: '@silarhi/docs-kit/route-middleware' })
+
+                // The site builds from the `docs/` folder of the repository
+                const repository = new URL('../', astroConfig.root)
+                const shownVersion =
+                    version === false || !repo ? undefined : (version ?? (await latestRelease(repository)))
+                if (shownVersion) {
+                    addIntegration(
+                        release(
+                            shownVersion,
+                            `https://github.com/${repo}/releases/tag/${await tagPrefix(repository)}${shownVersion}`
+                        )
+                    )
+                }
 
                 // `data-domains` keeps `astro dev` and `astro preview` out of the stats: the tracker only runs on the site host
                 const tracking = umami
@@ -147,6 +216,7 @@ export function silarhiTheme({ repo, branch = 'main', umami }: SilarhiThemeOptio
                     customCss: ['@silarhi/docs-kit/styles/theme.css', ...(config.customCss ?? [])],
                     components: {
                         Footer: '@silarhi/docs-kit/components/Footer.astro',
+                        ...(shownVersion ? { SiteTitle: '@silarhi/docs-kit/components/SiteTitle.astro' } : {}),
                         ...config.components,
                     },
                     social:
@@ -194,6 +264,7 @@ export function defineSilarhiDocs({
     repo = `silarhi/${slug}`,
     branch,
     umami = packages.find((pkg) => pkg.slug === slug)?.umami,
+    version,
     sidebar,
     versions = [],
     currentVersion,
@@ -210,7 +281,7 @@ export function defineSilarhiDocs({
                 sidebar,
                 ...extra,
                 plugins: [
-                    silarhiTheme({ repo, branch, umami }),
+                    silarhiTheme({ repo, branch, umami, version }),
                     // starlight-versions refuses an empty list: a single-version site has no picker
                     ...(versions.length > 0
                         ? [
