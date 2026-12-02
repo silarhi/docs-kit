@@ -88,6 +88,26 @@ The search is tracked too, as two Umami events with their properties under _Even
   results are the pages the documentation is missing.
 - `search-click` — `query` and the `page` opened from the results.
 
+### Version
+
+The latest release shows next to the site title, as a badge linked to its GitHub release. It is read when the site
+builds from the `CHANGELOG.md` of the repository, the folder above `docs/`: the newest dated section in the
+[Keep a Changelog](https://keepachangelog.com) format, `## [1.2.0] - 2026-12-02`. An `## [1.3.0] - Unreleased` section
+is skipped until its release, and without a CHANGELOG or a dated section the site has no badge. The link points to the
+`v1.2.0` tag, or `1.2.0` when the repository's tags have no `v`.
+
+```js
+export default defineSilarhiDocs({
+    slug: 'my-package',
+    title: 'My Package',
+    version: '1.2.0', // instead of the CHANGELOG; `false` hides the badge
+})
+```
+
+A release commit only touches the CHANGELOG: add `CHANGELOG.md` to the `paths` filter of the docs workflow (see
+[`docs-site.yml`](https://github.com/silarhi/docs-kit/blob/main/.github/workflows/docs-site.yml)), or the site keeps
+showing the previous release.
+
 ### Starlight plugin only
 
 A site that keeps its own Astro config can use the plugin alone:

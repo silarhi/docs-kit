@@ -1,0 +1,43 @@
+---
+/**
+ * Starlight's site title, followed by the latest release of the package, linked to its GitHub release.
+ *
+ * The version and the link come from the `release` integration of `index.ts` (Vite `define`), read from the
+ * repository's CHANGELOG.md when the site builds, so the badge follows each release without an edit to the site.
+ */
+import { Badge } from '@astrojs/starlight/components'
+import Default from '@astrojs/starlight/components/SiteTitle.astro'
+
+const version = import.meta.env.SILARHI_DOCS_VERSION
+const releaseUrl = import.meta.env.SILARHI_DOCS_RELEASE_URL
+---
+
+<div class="silarhi-site-title">
+    <Default />
+    {
+        version && (
+            <a class="version" href={releaseUrl} title={`Release notes of v${version}`}>
+                <Badge text={`v${version}`} variant="note" />
+            </a>
+        )
+    }
+</div>
+
+<style>
+    .silarhi-site-title {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-width: 0;
+    }
+    /* On a phone the title is cut with an ellipsis; the version stays whole, on one line */
+    .silarhi-site-title :global(.site-title span) {
+        text-overflow: ellipsis;
+    }
+    .version {
+        display: flex;
+        flex-shrink: 0;
+        white-space: nowrap;
+        text-decoration: none;
+    }
+</style>
