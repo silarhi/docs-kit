@@ -1,13 +1,14 @@
 ---
 title: Components
-description: Gallery and Flow, the visual components every SILARHI documentation can use.
+description: Gallery, Flow and Since, the components every SILARHI documentation can use.
 sidebar:
     order: 4
 ---
 
 import Flow from '@silarhi/docs-kit/components/Flow.astro'
+import Since from '@silarhi/docs-kit/components/Since.astro'
 
-Starlight's own components ([Tabs, Cards, Steps, Asides…](https://starlight.astro.build/components/using-components/)) cover most pages. The kit adds two, for what text explains badly: what something **looks like**, and how something **flows**. Both follow the light and dark themes, and fit phones.
+Starlight's own components ([Tabs, Cards, Steps, Asides…](https://starlight.astro.build/components/using-components/)) cover most pages. The kit adds three: two for what text explains badly, what something **looks like** and how something **flows**, and one for **when** something appeared. Both follow the light and dark themes, and fit phones.
 
 ## Flow
 
@@ -70,9 +71,30 @@ import crop from '../../assets/fit-crop.jpg'
 
 See it in [Picasso's fit modes](https://picasso-bundle.silarhi.dev/guides/fit-modes/).
 
+## Since
+
+The release an option, a feature or a behavior appeared in, changed in or was deprecated in, as a badge: the
+`versionadded` and `deprecated` notes of the Symfony documentation, for a table cell or the line under a heading.
+For a whole section, an aside reads better: see [Versions](/theme/writing/#versions) in the writing guide.
+
+| Option        | Type   | Default | Description                                                                   |
+| ------------- | ------ | ------- | ----------------------------------------------------------------------------- |
+| `timeout`     | `int`  | `30`    | <Since version="1.4" /> Seconds to wait for the server                        |
+| `retries`     | `int`  | `3`     | <Since version="2.0" type="changed" /> Counts the first attempt too           |
+| `legacy_mode` | `bool` | `false` | <Since version="2.1" type="deprecated" /> Removed in 3.0, with no replacement |
+
+```mdx
+import Since from '@silarhi/docs-kit/components/Since.astro'
+
+| `timeout` | `int` | `30` | <Since version="1.4" /> Seconds to wait for the server |
+```
+
+`type` is `added` (the default), `changed` or `deprecated`. Give the release as readers type it in
+`composer require`: `2.10`, not `v2.10.0`. Components only work in `.mdx` pages.
+
 ## Real output, not illustrations
 
-Show what the package really produces. Picasso's `docs/scripts/` render its examples with the bundle itself: the images of the gallery are real Glide renders, and the HTML of its pages is the HTML the component outputs. A change of behaviour then shows in the documentation the next time the script runs, instead of the page silently going stale.
+Show what the package really produces. Picasso's `docs/scripts/` render its examples with the bundle itself: the images of the gallery are real Glide renders, and the HTML of its pages is the HTML the component outputs. A change of behavior then shows in the documentation the next time the script runs, instead of the page silently going stale.
 
 Make the CI run it too. The `render-examples.php` scripts of tabler-ux-components, caf-parser, cfonb-parser and
 qif-library take a `--check` flag that renders in memory and fails when a committed output is missing, outdated or
