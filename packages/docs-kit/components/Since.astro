@@ -1,0 +1,31 @@
+---
+/**
+ * The release a feature, an option or a behavior appeared in, changed in or was deprecated in: the `versionadded`
+ * and `deprecated` notes of the Symfony documentation, as a badge for a table cell or the line under a heading.
+ *
+ *     <Since version="2.10" />                     Added in 2.10
+ *     <Since version="2.10" type="changed" />      Changed in 2.10
+ *     <Since version="6.7" type="deprecated" />    Deprecated in 6.7
+ */
+import { Badge } from '@astrojs/starlight/components'
+
+export interface Props {
+    /** The release, as readers type it in `composer require`: `2.10`, not `v2.10.0` */
+    version: string
+    type?: 'added' | 'changed' | 'deprecated'
+}
+
+const { version, type = 'added' } = Astro.props
+
+const labels = { added: 'Added', changed: 'Changed', deprecated: 'Deprecated' } as const
+const variants = { added: 'success', changed: 'note', deprecated: 'caution' } as const
+---
+
+<Badge class="silarhi-since" text={`${labels[type]} in ${version}`} variant={variants[type]} size="small" />
+
+<style>
+    :global(.silarhi-since) {
+        white-space: nowrap;
+        vertical-align: middle;
+    }
+</style>
