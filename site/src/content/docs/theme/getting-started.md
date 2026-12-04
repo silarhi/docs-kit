@@ -77,6 +77,10 @@ On top of Starlight's tags, every page gets:
   name twice. A `head` title in the frontmatter still wins;
 - a `robots.txt` pointing to the sitemap, unless the site has one in `public/`.
 
+The build checks every internal link with [starlight-links-validator](https://starlight-links-validator.vercel.app):
+a link to a missing page or heading, or a relative link (`../guides/`), fails it, so a pull request cannot break the
+navigation. `linksValidator` takes the options of the plugin, or `false` to turn it off.
+
 Visits are tracked by [Umami](https://analytics.silarhi.fr), one website per documentation site: its ID comes from
 the `umami` field of the package in `packages.js`, or the `umami` option. The tracker only runs on the
 `<slug>.silarhi.dev` host, so `astro dev` and `astro preview` never count. The script loads from

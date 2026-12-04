@@ -8,6 +8,7 @@ import starlight from '@astrojs/starlight'
 import type { StarlightPlugin, StarlightUserConfig } from '@astrojs/starlight/types'
 import type { AstroIntegration, AstroUserConfig } from 'astro'
 import { defineConfig } from 'astro/config'
+import starlightLinksValidator, { type StarlightLinksValidatorOptions } from 'starlight-links-validator'
 import starlightLlmsTxt from 'starlight-llms-txt'
 import starlightVersions from 'starlight-versions'
 import { packages, siteUrl } from './packages.js'
@@ -55,6 +56,21 @@ async function tagPrefix(repository: URL): Promise<string> {
         return 'v'
     }
 }
+
+// Entrypoints the preset's plugins hand to Starlight, which resolves them from the site: with pnpm, a site cannot
+// find a dependency of this package, so they are aliased to their file here
+const pluginEntrypoints: Record<string, string> = Object.fromEntries(
+    ['starlight-links-validator/middleware'].map((name) => [name, fileURLToPath(import.meta.resolve(name))])
+)
+
+const resolvePluginEntrypoints = (): AstroIntegration => ({
+    name: '@silarhi/docs-kit/resolve',
+    hooks: {
+        'astro:config:setup': ({ updateConfig }) => {
+            updateConfig({ vite: { resolve: { alias: pluginEntrypoints } } })
+        },
+    },
+})
 
 /**
  * Hands the version shown next to the site title and its GitHub release to `components/SiteTitle.astro`.
@@ -177,6 +193,7 @@ export function silarhiTheme({ repo, branch = 'main', umami, version }: SilarhiT
         hooks: {
             async 'config:setup'({ config, astroConfig, updateConfig, addIntegration, addRouteMiddleware }) {
                 addIntegration(favicon())
+                addIntegration(resolvePluginEntrypoints())
                 addIntegration(seo(typeof config.title === 'string' ? config.title : Object.values(config.title)[0]))
                 addRouteMiddleware({ entrypoint: '@silarhi/docs-kit/route-middleware' })
 
@@ -246,6 +263,11 @@ export interface SilarhiDocsOptions extends SilarhiThemeOptions {
     versions?: { slug: string; label?: string }[]
     /** Label of the current version in the version picker, e.g. `v2`. */
     currentVersion?: string
+    /**
+     * Options of starlight-links-validator, which fails the build on a link to a missing page or heading:
+     * `false` turns it off.
+     */
+    linksValidator?: Partial<StarlightLinksValidatorOptions> | false
     /** Extra Starlight options, winning over the preset. */
     starlight?: Partial<StarlightUserConfig>
     /** Extra Astro options, winning over the preset. */
@@ -268,6 +290,7 @@ export function defineSilarhiDocs({
     sidebar,
     versions = [],
     currentVersion,
+    linksValidator = {},
     starlight: extra = {},
     astro = {},
 }: SilarhiDocsOptions) {
@@ -292,6 +315,7 @@ export function defineSilarhiDocs({
                           ]
                         : []),
                     starlightLlmsTxt(),
+                    ...(linksValidator === false ? [] : [starlightLinksValidator(linksValidator)]),
                     ...(extra.plugins ?? []),
                 ],
             }),
