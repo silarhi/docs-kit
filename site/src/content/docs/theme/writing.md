@@ -111,7 +111,8 @@ Symfony documentation does with `versionadded` and `deprecated`.
 - Address the reader as "you". Don't write "we" or "our".
 - Keep the reader's own people gender-neutral: "the user … they".
 - Don't write basically, clearly, easy, easily, just, merely, obviously, of course, quick, quickly, simply or trivial.
-  What is easy for you is the page the reader is stuck on.
+  What is easy for you is the page the reader is stuck on. "Quick start", the name of the getting-started page every
+  site has, is the one exception: it names a kind of page, not a promise.
 - Keep sentences short, one idea each. Contractions are fine.
 - Use sentence case for titles and headings: "Protecting a form", not "Protecting A Form". Starlight's own pages do
   the same; the Symfony documentation uses title case.
