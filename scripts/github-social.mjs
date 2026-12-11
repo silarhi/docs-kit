@@ -64,18 +64,6 @@ const repositories = [
         install: 'pnpm add @silarhi/app-js',
     },
     {
-        repo: 'app-js-bundle',
-        name: 'App JS Bundle',
-        lead: 'load_page(), PHP enums as TypeScript and typed form shapes for @silarhi/app-js.',
-        install: 'composer require \\\n  silarhi/app-js-bundle',
-    },
-    {
-        repo: 'voter-bundle',
-        name: 'Voter Bundle',
-        lead: 'Symfony voters from #[Grants] methods: typed subjects, rules compiled with the container.',
-        install: 'composer require \\\n  silarhi/voter-bundle',
-    },
-    {
         repo: 'cerfahub-php',
         name: 'CerfaHub PHP SDK',
         lead: 'Fill the official French CERFA forms in PDF from JSON, with the CerfaHub API.',
