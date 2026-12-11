@@ -5,6 +5,12 @@ All notable changes to `@silarhi/docs-kit` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-11
+
+### Added
+
+- Time Bundle in the package registry: the hub, the footer of every site and its Umami website.
+
 ## [1.0.1] - 2026-12-11
 
 ### Changed
@@ -132,6 +138,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The Starlight preset of the SILARHI documentation sites (`defineSilarhiDocs()`, `silarhiTheme()`), the package
   registry and the reusable `docs-site.yml` workflow.
 
+[1.1.0]: https://github.com/silarhi/docs-kit/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/silarhi/docs-kit/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/silarhi/docs-kit/compare/v0.12.0...v1.0.0
 [0.12.0]: https://github.com/silarhi/docs-kit/compare/v0.11.0...v0.12.0
