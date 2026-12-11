@@ -55,6 +55,16 @@ export const packages = [
         umami: '6a2d5575-d74b-414e-b960-e3829d8a499c',
     },
     {
+        slug: 'time-bundle',
+        name: 'Time Bundle',
+        headline: 'Time zones and dates for Symfony',
+        description:
+            'Time zones for Symfony: UTC for storage, one app zone for the rules, calendar dates never converted.',
+        composer: 'silarhi/time-bundle',
+        published: true,
+        umami: '29273e37-3362-406c-9641-264676c8ee04',
+    },
+    {
         slug: 'voter-bundle',
         name: 'Voter Bundle',
         description: 'Declare Symfony voter rules with a #[Grants] attribute on the method that decides them.',
