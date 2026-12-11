@@ -147,5 +147,5 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 [0.5.0]: https://github.com/silarhi/docs-kit/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/silarhi/docs-kit/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/silarhi/docs-kit/compare/v0.2.0...v0.3.0
-[0.2.0]: https://github.com/silarhi/docs-kit/compare/b7b2d08...v0.2.0
-[0.1.0]: https://github.com/silarhi/docs-kit/tree/b7b2d08
+[0.2.0]: https://github.com/silarhi/docs-kit/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/silarhi/docs-kit/releases/tag/v0.1.0
