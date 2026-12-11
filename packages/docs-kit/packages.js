@@ -67,9 +67,20 @@ export const packages = [
     {
         slug: 'voter-bundle',
         name: 'Voter Bundle',
+        headline: 'Attribute-based Symfony security voters',
         description: 'Declare Symfony voter rules with a #[Grants] attribute on the method that decides them.',
         composer: 'silarhi/voter-bundle',
-        published: false,
+        published: true,
+        umami: '5d648468-1bb0-46c1-b44a-aa9e3906b67a',
+    },
+    {
+        slug: 'app-js-bundle',
+        name: 'App JS Bundle',
+        headline: 'TypeScript enums and form types for Symfony',
+        description: 'PHP enums, constants and typed form shapes as TypeScript modules for Symfony, with load_page().',
+        composer: 'silarhi/app-js-bundle',
+        published: true,
+        umami: '63833d62-4c71-437d-8f6f-b7cb8df10edb',
     },
     {
         slug: 'ux-icons-js-bundle',
