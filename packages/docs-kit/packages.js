@@ -62,6 +62,7 @@ export const packages = [
             'Time zones for Symfony: UTC for storage, one app zone for the rules, calendar dates never converted.',
         composer: 'silarhi/time-bundle',
         published: true,
+        umami: '29273e37-3362-406c-9641-264676c8ee04',
     },
     {
         slug: 'voter-bundle',
