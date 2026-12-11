@@ -39,8 +39,11 @@ the 80 px safe border of its template.
 
 ## Release
 
-1. Bump `version` in `packages/docs-kit/package.json`
-2. Tag `v<version>` on `origin/main` and push the tag: `release.yml` publishes to npm
+1. Add the version's section to [`packages/docs-kit/CHANGELOG.md`](packages/docs-kit/CHANGELOG.md) and merge it
+2. Publish a GitHub Release whose tag is that version (`v1.2.3`) on `main`: `release.yml` publishes it to npm with
+   provenance, with the version taken from the tag, so never bump `packages/docs-kit/package.json` by hand
+
+A failed publish can be re-run with "Run workflow" on the existing tag; a version already on npm is skipped.
 
 ## License
 
